@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trợ lý Da liễu AI - Phân tích & Tư vấn Da</title>
+    <!-- Tải Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tải Font Inter (Họ Sans-serif) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* CSS cho loading spinner */
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        .spinner {
+            border: 4px solid rgba(0, 0, 0, 0.1);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border-left-color: #3b82f6; /* blue-500 */
+            animation: spin 1s linear infinite;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'brand-beige': '#FBF8F1',
+                        'brand-blue': {
+                            '50': '#EFF6FF',
+                            '100': '#DBEAFE',
+                            '500': '#3B82F6',
+                            '600': '#2563EB',
+                            '700': '#1D4ED8',
+                            '800': '#1E40AF',
+                        },
+                        'brand-green': '#10B981',
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-brand-beige font-sans antialiased text-gray-800">
+
+    <!-- Section 1: Hero -->
+    <header class="bg-white sticky top-0 z-50 shadow-sm">
+        <nav class="container mx-auto max-w-6xl px-4 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-brand-blue-600">AI Da Liễu</h1>
+            <a href="#analysis-section" class="bg-brand-blue-600 text-white font-semibold py-2 px-5 rounded-lg hover:bg-brand-blue-700 transition duration-300">
+                Kiểm tra da ngay
+            </a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Section 1 (Tiếp): Hero Content -->
+        <section class="bg-white pt-16 pb-24">
+            <div class="container mx-auto max-w-6xl px-4 grid md:grid-cols-2 gap-12 items-center">
+                <!-- Cột Text -->
+                <div class="space-y-6">
+                    <span class="inline-block bg-brand-blue-50 text-brand-blue-700 font-semibold px-4 py-1 rounded-full text-sm">Kết quả từ Chuyên gia AI</span>
+                    <h2 class="text-5xl md:text-6xl font-extrabold text-gray-900 leading-tight">
+                        Kiểm tra da miễn phí.
+                        <span class="text-brand-blue-600">Nhận kết quả tức thì.</span>
+                    </h2>
+                    <p class="text-lg text-gray-600">
+                        Chỉ với 1 bức ảnh, công nghệ AI tiên tiến của chúng tôi sẽ phân tích tình trạng mụn, phát hiện vấn đề và đưa ra gợi ý chăm sóc da dành riêng cho bạn.
+                    </p>
+                    <a href="#analysis-section" id="cta-hero" class="inline-block bg-brand-green text-white font-bold text-lg py-4 px-8 rounded-lg shadow-lg hover:bg-emerald-600 transition duration-300">
+                        Bắt đầu kiểm tra ngay
+                    </a>
+                </div>
+                <!-- Cột Ảnh -->
+                <div>
+                    <img src="https://placehold.co/600x500/DBEAFE/1D4ED8?text=Ảnh+mẫu+da+đẹp&font=inter" alt="Ảnh mẫu phân tích da" class="rounded-3xl shadow-2xl">
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Giới thiệu ngắn (Lợi ích) -->
+        <section class="py-24 bg-brand-beige">
+            <div class="container mx-auto max-w-6xl px-4 text-center">
+                <h2 class="text-4xl font-bold mb-4">Vì sao nên hiểu làn da của bạn?</h2>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto mb-16">
+                    Kiểm tra da định kỳ giúp bạn phát hiện sớm các vấn đề, lựa chọn đúng sản phẩm và tiết kiệm chi phí điều trị.
+                </p>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- Lợi ích 1 -->
+                    <div class="bg-white p-8 rounded-2xl shadow-lg text-left space-y-3">
+                        <svg class="w-12 h-12 text-brand-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                        <h3 class="text-2xl font-bold">Phát hiện sớm</h3>
+                        <p class="text-gray-600">AI nhận diện chính xác 5 loại mụn (mụn bọc, mụn mủ, mụn sẩn...) ngay cả khi chúng mới hình thành.</p>
+                    </div>
+                    <!-- Lợi ích 2 -->
+                    <div class="bg-white p-8 rounded-2xl shadow-lg text-left space-y-3">
+                        <svg class="w-12 h-12 text-brand-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12 12 0 0012 21.697z"></path></svg>
+                        <h3 class="text-2xl font-bold">Gợi ý phù hợp</h3>
+                        <p class="text-gray-600">Dựa trên kết quả, hệ thống gợi ý các hoạt chất (BHA, Retinol...) và sản phẩm phù hợp nhất với bạn.</p>
+                    </div>
+                    <!-- Lợi ích 3 -->
+                    <div class="bg-white p-8 rounded-2xl shadow-lg text-left space-y-3">
+                        <svg class="w-12 h-12 text-brand-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path></svg>
+                        <h3 class="text-2xl font-bold">Tư vấn chuyên gia</h3>
+                        <p class="text-gray-600">Nhận tư vấn 1:1 miễn phí với chuyên gia da liễu của chúng tôi sau khi có kết quả phân tích AI.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3 & 4: Form/App kiểm tra (Gộp làm một) -->
+        <section id="analysis-section" class="py-24 bg-white">
+            <div class="container mx-auto max-w-6xl px-4">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
+            
+                    <!-- Cột bên trái: Vùng tải lên (Giữ nguyên ID) -->
+                    <div class="bg-white p-8 rounded-2xl shadow-xl space-y-6 sticky top-28">
+                        <h2 class="text-3xl font-bold text-gray-800">Bắt đầu Phân tích</h2>
+                        <p class="text-gray-600">
+                            Tải lên một bức ảnh da cận cảnh của bạn. AI sẽ phân tích và nhận diện loại mụn (nếu có).
+                        </p>
+        
+                        <!-- Vùng tải file (Giữ nguyên ID) -->
+                        <div class="space-y-4">
+                            <label for="file-upload" class="block text-sm font-medium text-gray-700">Chọn ảnh của bạn:</label>
+                            <input id="file-upload" type="file" accept="image/*" class="block w-full text-sm text-gray-500 file:mr-4 file:py-3 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-brand-blue-50 file:text-brand-blue-700 hover:file:bg-brand-blue-100 cursor-pointer">
+                        </div>
+        
+                        <!-- Nút dự đoán (Giữ nguyên ID) -->
+                        <button id="predict-btn" class="w-full bg-brand-blue-600 text-white font-bold py-3 px-6 rounded-lg shadow-md hover:bg-brand-blue-700 transition duration-300 ease-in-out disabled:opacity-50 disabled:cursor-not-allowed">
+                            Phân tích ngay
+                        </button>
+        
+                        <!-- Tuyên bố miễn trừ trách nhiệm -->
+                        <div class="pt-4 border-t border-gray-200">
+                            <p class="text-xs text-gray-500 text-center">
+                                <strong class="text-red-600">Lưu ý:</strong> Kết quả chỉ mang tính tham khảo, không thay thế chẩn đoán y tế. Vui lòng tham khảo ý kiến bác sĩ da liễu.
+                            </p>
+                        </div>
+                    </div>
+        
+                    <!-- Cột bên phải: Kết quả (Giữ nguyên ID) -->
+                    <div class="bg-white p-8 rounded-2xl shadow-xl space-y-4">
+                        <h3 class="text-2xl font-bold text-gray-800">Kết quả Phân tích</h3>
+                        
+                        <!-- Vùng xem trước ảnh -->
+                        <div class="w-full bg-gray-100 rounded-lg overflow-hidden min-h-[300px] flex items-center justify-center border border-gray-200">
+                            <img id="image-preview" src="" alt="Ảnh xem trước" class="w-full h-auto hidden object-cover">
+                            <span id="preview-placeholder" class="text-gray-400 p-8 text-center">Ảnh xem trước sẽ hiện ở đây</span>
+                        </div>
+                        
+                        <!-- Spinner (hiện khi đang tải) (Giữ nguyên ID) -->
+                        <div id="loading-spinner" class="hidden mx-auto spinner"></div>
+        
+                        <!-- Vùng kết quả (Giữ nguyên ID) -->
+                        <div id="result-box" class="text-center p-6 rounded-lg bg-gray-50 text-gray-600 border border-gray-200">
+                            Vui lòng tải ảnh lên và nhấn "Phân tích".
+                        </div>
+
+                        <!-- CTA Tư vấn -->
+                        <div id="consult-cta" class="hidden text-center pt-4">
+                            <p class="text-gray-600 mb-4">Bạn muốn nhận tư vấn cá nhân hóa miễn phí?</p>
+                            <a href="#" class="inline-block bg-brand-green text-white font-bold py-3 px-6 rounded-lg shadow-md hover:bg-emerald-600 transition duration-300">
+                                Đặt lịch tư vấn ngay
+                            </a>
+                        </div>
+                    </div>
+        
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Chứng thực & Uy tín -->
+        <section class="py-24 bg-brand-beige">
+            <div class="container mx-auto max-w-6xl px-4 space-y-16">
+                <!-- Bác sĩ/Chuyên gia -->
+                <div class="bg-white rounded-2xl shadow-xl overflow-hidden p-8 md:p-12">
+                    <div class="grid md:grid-cols-3 gap-8 items-center">
+                        <div class="md:col-span-1">
+                            <img src="https://placehold.co/300x300/E0E7FF/1E40AF?text=Bác+sĩ&font=inter" alt="Bác sĩ Da liễu" class="rounded-full shadow-lg mx-auto w-48 h-48 md:w-full md:h-auto object-cover">
+                        </div>
+                        <div class="md:col-span-2 space-y-4 text-center md:text-left">
+                            <h3 class="text-3xl font-bold text-gray-900">Được tin cậy bởi Chuyên gia</h3>
+                            <p class="text-xl font-semibold text-brand-blue-600">Bác sĩ Chuyên khoa Da liễu Anna Trần</p>
+                            <p class="text-gray-600">
+                                "Công nghệ AI này là một công cụ hỗ trợ tuyệt vời. Nó giúp bệnh nhân của tôi hiểu rõ hơn về tình trạng da của họ trước khi đến phòng khám, cho phép chúng tôi tập trung sâu hơn vào phác đồ điều trị. Độ chính xác của việc phân loại mụn là rất ấn tượng."
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Đánh giá khách hàng -->
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Đánh giá 1 -->
+                    <div class="bg-white p-8 rounded-2xl shadow-xl space-y-4">
+                        <div class="flex items-center space-x-4">
+                            <img src="https://placehold.co/60x60/FEF3C7/92400E?text=An&font=inter" alt="Avatar khách hàng" class="w-14 h-14 rounded-full">
+                            <div>
+                                <h4 class="text-lg font-bold">Minh An</h4>
+                                <p class="text-sm text-gray-500">Đã cải thiện sau 2 tuần</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 italic">
+                            "Da mình cải thiện rõ sau 2 tuần! AI đã chỉ đúng mình bị mụn sẩn (papules) chứ không phải mụn mủ, nhờ đó mình dùng đúng sản phẩm BHA và thấy da đỡ hẳn."
+                        </p>
+                    </div>
+                    <!-- Đánh giá 2 -->
+                    <div class="bg-white p-8 rounded-2xl shadow-xl space-y-4">
+                        <div class="flex items-center space-x-4">
+                            <img src="https://placehold.co/60x60/D1FAE5/064E3B?text=Linh&font=inter" alt="Avatar khách hàng" class="w-14 h-14 rounded-full">
+                            <div>
+                                <h4 class="text-lg font-bold">Hoài Linh</h4>
+                                <p class="text-sm text-gray-500">Tiết kiệm thời gian</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 italic">
+                            "Rất nhanh và tiện. Mình chỉ mất 1 phút để chụp ảnh và biết ngay kết quả. Trang web cũng gợi ý cho mình các sản phẩm phù hợp. Rất tuyệt!"
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Section 6: Footer -->
+    <footer class="bg-gray-800 text-gray-400 py-12">
+        <div class="container mx-auto max-w-6xl px-4 flex flex-col md:flex-row justify-between items-center text-center md:text-left space-y-4 md:space-y-0">
+            <p class="text-sm">&copy; 2025 AI Da Liễu. Mọi quyền được bảo lưu.</p>
+            <div class="flex space-x-6">
+                <a href="#" class="hover:text-white transition duration-300">Facebook</a>
+                <a href="#" class="hover:text-white transition duration-300">Instagram</a>
+                <a href="#" class="hover:text-white transition duration-300">Zalo</a>
+            </div>
+        </div>
+    </footer>
+
+
+    <script>
+        // === PHẦN LOGIC PHÂN TÍCH AI (GIỮ NGUYÊN) ===
+
+        const fileInput = document.getElementById('file-upload');
+        const predictBtn = document.getElementById('predict-btn');
+        const resultBox = document.getElementById('result-box');
+        const imagePreview = document.getElementById('image-preview');
+        const previewPlaceholder = document.getElementById('preview-placeholder');
+        const loadingSpinner = document.getElementById('loading-spinner');
+        const consultCta = document.getElementById('consult-cta'); // Nút tư vấn mới
+
+        // URL của API
+        // QUAN TRỌNG: Nếu bạn chạy server trên máy khác, hãy thay 127.0.0.1
+        // bằng địa chỉ IP của server đó.
+        const API_URL = 'http://127.0.0.1:8000/predict';
+
+        let selectedFile = null;
+
+        // 1. Khi người dùng chọn file
+        fileInput.addEventListener('change', (event) => {
+            selectedFile = event.target.files[0];
+            if (selectedFile) {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    imagePreview.src = e.target.result;
+                    imagePreview.classList.remove('hidden'); // Hiển thị ảnh
+                    previewPlaceholder.classList.add('hidden'); // Ẩn chữ placeholder
+                }
+                reader.readAsDataURL(selectedFile);
+                
+                // Đặt lại hộp kết quả
+                consultCta.classList.add('hidden'); // Ẩn nút tư vấn
+                showResult("Ảnh đã sẵn sàng. Hãy nhấn 'Phân tích'.", 'default');
+            }
+        });
+
+        // 2. Khi người dùng nhấn nút "Dự đoán"
+        predictBtn.addEventListener('click', async () => {
+            if (!selectedFile) {
+                showResult("Vui lòng chọn một file ảnh trước.", 'error');
+                return;
+            }
+
+            // Hiển thị trạng thái đang xử lý
+            resultBox.classList.add('hidden'); // Ẩn hộp kết quả
+            consultCta.classList.add('hidden'); // Ẩn nút tư vấn
+            loadingSpinner.classList.remove('hidden'); // Hiển thị spinner
+            predictBtn.disabled = true;
+
+            // Tạo FormData để gửi file
+            const formData = new FormData();
+            formData.append("file", selectedFile);
+
+            // Gọi API Backend
+            try {
+                const response = await fetch(API_URL, {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                // Hiển thị kết quả
+                if (data.error) {
+                    showResult(`Lỗi: ${data.error}`, 'error');
+                } else {
+                    const confidencePercent = (data.confidence * 100).toFixed(1);
+                    const resultHtml = 
+                        `<p class="text-sm text-gray-500">Kết quả dự đoán:</p>` +
+                        `<h4 class="text-2xl font-bold text-brand-blue-700">${data.predicted_class}</h4>` +
+                        `<p class="text-gray-600 mt-2">Độ tin cậy: <strong>${confidencePercent}%</strong></p>`;
+                    showResult(resultHtml, 'success');
+                    consultCta.classList.remove('hidden'); // Hiển thị nút tư vấn
+                }
+
+            } catch (error) {
+                console.error('Error:', error);
+                showResult("Lỗi! Không thể kết nối tới server AI. Bạn đã chạy file main.py chưa?", 'error');
+            } finally {
+                loadingSpinner.classList.add('hidden'); // Ẩn spinner
+                resultBox.classList.remove('hidden'); // Hiển thị lại hộp kết quả
+                predictBtn.disabled = false; // Kích hoạt lại nút
+            }
+        });
+
+        // 3. Hàm trợ giúp hiển thị kết quả
+        function showResult(htmlContent, type) {
+            resultBox.innerHTML = htmlContent;
+            if (type === 'success') {
+                resultBox.className = "text-center p-6 rounded-lg bg-brand-blue-50 text-brand-blue-800 border border-brand-blue-100";
+            } else if (type === 'error') {
+                resultBox.className = "text-center p-6 rounded-lg bg-red-50 text-red-700 border border-red-100";
+            } else {
+                resultBox.className = "text-center p-6 rounded-lg bg-gray-50 text-gray-600 border border-gray-200";
+            }
+        }
+
+        // === PHẦN LOGIC MỚI: SMOOTH SCROLL ===
+        document.addEventListener('DOMContentLoaded', () => {
+            const ctaHero = document.getElementById('cta-hero');
+            const analysisSection = document.getElementById('analysis-section');
+            
+            if (ctaHero && analysisSection) {
+                ctaHero.addEventListener('click', (e) => {
+                    e.preventDefault(); // Ngăn hành vi mặc định của thẻ <a>
+                    analysisSection.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                });
+            }
+        });
+
+    </script>
+
+</body>
+</html>
