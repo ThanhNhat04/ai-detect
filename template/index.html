@@ -72,7 +72,7 @@
                         <span class="text-brand-blue-600">Nhận kết quả tức thì.</span>
                     </h2>
                     <p class="text-lg text-gray-600">
-                        Chỉ với 1 bức ảnh, công nghệ AI tiên tiến của chúng tôi sẽ phân tích tình trạng mụn, phát hiện vấn đề và đưa ra gợi ý chăm sóc da dành riêng cho bạn.
+                        Chỉ với 1 bức ảnh, công nghệ AI tiên tiến của chúng tôi sẽ phân tích tình trạng mụn, phát hiện vấn đề và đưa ra gợi ý chăm sóc da tham khảo dành riêng cho bạn.
                     </p>
                     <a href="#analysis-section" id="cta-hero" class="inline-block bg-brand-green text-white font-bold text-lg py-4 px-8 rounded-lg shadow-lg hover:bg-emerald-600 transition duration-300">
                         Bắt đầu kiểm tra ngay
@@ -80,7 +80,7 @@
                 </div>
                 <!-- Cột Ảnh -->
                 <div>
-                    <img src="https://placehold.co/600x500/DBEAFE/1D4ED8?text=Ảnh+mẫu+da+đẹp&font=inter" alt="Ảnh mẫu phân tích da" class="rounded-3xl shadow-2xl">
+                    <img src="https://auraclinic.vn/wp-content/uploads/2023/06/da-cang-bong-2.webp" alt="Ảnh mẫu phân tích da" class="rounded-3xl shadow-2xl">
                 </div>
             </div>
         </section>
@@ -166,7 +166,6 @@
 
                         <!-- CTA Tư vấn -->
                         <div id="consult-cta" class="hidden text-center pt-4">
-                            <p class="text-gray-600 mb-4">Bạn muốn nhận tư vấn cá nhân hóa miễn phí?</p>
                             <a href="#" class="inline-block bg-brand-green text-white font-bold py-3 px-6 rounded-lg shadow-md hover:bg-emerald-600 transition duration-300">
                                 Đặt lịch tư vấn ngay
                             </a>
@@ -178,13 +177,12 @@
         </section>
 
         <!-- Section 5: Chứng thực & Uy tín -->
-        <section class="py-24 bg-brand-beige">
+        <!-- <section class="py-24 bg-brand-beige">
             <div class="container mx-auto max-w-6xl px-4 space-y-16">
-                <!-- Bác sĩ/Chuyên gia -->
                 <div class="bg-white rounded-2xl shadow-xl overflow-hidden p-8 md:p-12">
                     <div class="grid md:grid-cols-3 gap-8 items-center">
                         <div class="md:col-span-1">
-                            <img src="https://placehold.co/300x300/E0E7FF/1E40AF?text=Bác+sĩ&font=inter" alt="Bác sĩ Da liễu" class="rounded-full shadow-lg mx-auto w-48 h-48 md:w-full md:h-auto object-cover">
+                            <img src="./assets/bacsi.png" alt="Bác sĩ Da liễu" class="rounded-full shadow-lg mx-auto w-48 h-48 md:w-full md:h-auto object-cover">
                         </div>
                         <div class="md:col-span-2 space-y-4 text-center md:text-left">
                             <h3 class="text-3xl font-bold text-gray-900">Được tin cậy bởi Chuyên gia</h3>
@@ -195,10 +193,7 @@
                         </div>
                     </div>
                 </div>
-
-                <!-- Đánh giá khách hàng -->
                 <div class="grid md:grid-cols-2 gap-8">
-                    <!-- Đánh giá 1 -->
                     <div class="bg-white p-8 rounded-2xl shadow-xl space-y-4">
                         <div class="flex items-center space-x-4">
                             <img src="https://placehold.co/60x60/FEF3C7/92400E?text=An&font=inter" alt="Avatar khách hàng" class="w-14 h-14 rounded-full">
@@ -211,7 +206,6 @@
                             "Da mình cải thiện rõ sau 2 tuần! AI đã chỉ đúng mình bị mụn sẩn (papules) chứ không phải mụn mủ, nhờ đó mình dùng đúng sản phẩm BHA và thấy da đỡ hẳn."
                         </p>
                     </div>
-                    <!-- Đánh giá 2 -->
                     <div class="bg-white p-8 rounded-2xl shadow-xl space-y-4">
                         <div class="flex items-center space-x-4">
                             <img src="https://placehold.co/60x60/D1FAE5/064E3B?text=Linh&font=inter" alt="Avatar khách hàng" class="w-14 h-14 rounded-full">
@@ -226,18 +220,18 @@
                     </div>
                 </div>
             </div>
-        </section>
+        </section> -->
 
     </main>
 
     <!-- Section 6: Footer -->
-    <footer class="bg-gray-800 text-gray-400 py-12">
+    <footer class="bg-gray-800 text-gray-400 py-6">
         <div class="container mx-auto max-w-6xl px-4 flex flex-col md:flex-row justify-between items-center text-center md:text-left space-y-4 md:space-y-0">
             <p class="text-sm">&copy; 2025 AI Da Liễu. Mọi quyền được bảo lưu.</p>
             <div class="flex space-x-6">
-                <a href="#" class="hover:text-white transition duration-300">Facebook</a>
+                <!-- <a href="#" class="hover:text-white transition duration-300">Facebook</a>
                 <a href="#" class="hover:text-white transition duration-300">Instagram</a>
-                <a href="#" class="hover:text-white transition duration-300">Zalo</a>
+                <a href="#" class="hover:text-white transition duration-300">Zalo</a> -->
             </div>
         </div>
     </footer>
@@ -315,7 +309,7 @@
                         `<h4 class="text-2xl font-bold text-brand-blue-700">${data.predicted_class}</h4>` +
                         `<p class="text-gray-600 mt-2">Độ tin cậy: <strong>${confidencePercent}%</strong></p>`;
                     showResult(resultHtml, 'success');
-                    consultCta.classList.remove('hidden'); // Hiển thị nút tư vấn
+                    consultCta.classList.remove('hidden'); 
                 }
 
             } catch (error) {
